@@ -3,6 +3,7 @@ env.allowLocalModels = false;
 let recognizer = null;
 let selected = '';
 const models = {
+  turbo:'onnx-community/whisper-large-v3-turbo',
   tiny:'onnx-community/whisper-tiny',
   base:'onnx-community/whisper-base',
   small:'onnx-community/whisper-small'
@@ -19,7 +20,7 @@ self.onmessage = async ({data})=>{
       post('status',{message:'モデルを初期化しています（初回はダウンロードが必要です）'});
       recognizer=await pipeline('automatic-speech-recognition',models[data.model],{
         device:data.device,
-        dtype:data.device==='webgpu'?'fp32':'q8',
+        dtype:data.device==='webgpu'?(data.model==='turbo'?'fp16':'fp32'):'q8',
         progress_callback:p=>{
           if(p.status==='progress' && p.progress!=null)post('download',{progress:p.progress,file:p.file??''});
         }
