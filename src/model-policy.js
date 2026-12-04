@@ -21,7 +21,7 @@ export function candidateModels({webgpu=false,memoryGB=null,maxBufferSize=null} 
   return [{model:'base',device:'wasm'},{model:'tiny',device:'wasm'}];
 }
 export function manualCandidates(model,device,automatic) {
-  if (automatic) return automatic;
+  if (model === 'auto') return automatic;
   if (!MODEL_IDS.includes(model) || !['webgpu','wasm'].includes(device)) throw new Error('Unknown model configuration');
   return [{model,device}];
 }
