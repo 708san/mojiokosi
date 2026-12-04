@@ -24,3 +24,14 @@ test('low GPU buffer skips turbo despite 16GB RAM',()=>{
 test('turbo does not run in CPU manual mode',()=>{
  assert.throws(()=>manualCandidates('turbo','wasm',[]));
 });
+
+test('high-accuracy mode prefers turbo if WebGPU buffer is capable',()=>{
+ assert.deepEqual(candidateModels({webgpu:true,preferHigh:true,maxBufferSize:1024*1024*1024})[0],{model:'turbo',device:'webgpu'});
+});
+test('high-accuracy mode preserves CPU fallback on no GPU',()=>{
+ assert.equal(candidateModels({webgpu:false,preferHigh:true})[0].device,'wasm');
+});
+test('auto-high retains candidate array',()=>{
+ const a=[{model:'turbo',device:'webgpu'}];
+ assert.equal(manualCandidates('auto-high','wasm',a),a);
+});
