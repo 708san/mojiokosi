@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {candidateModels,manualCandidates} from '../src/model-policy.js';
 test('GPU with strong memory selects small first',()=>{
-  assert.deepEqual(candidateModels({webgpu:true,memoryGB:16})[0],{model:'small',device:'webgpu'});
+  assert.deepEqual(candidateModels({webgpu:true,memoryGB:8})[0],{model:'small',device:'webgpu'});
 });
 test('unknown memory is not assumed low but keeps fallbacks',()=>{
   const a=candidateModels({webgpu:true});
